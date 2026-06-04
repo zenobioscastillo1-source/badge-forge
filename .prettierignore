@@ -1,0 +1,5 @@
+dist
+node_modules
+test-renders
+src/data/offsetPaths.json
+package-lock.json

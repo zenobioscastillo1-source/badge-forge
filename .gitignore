@@ -1,0 +1,19 @@
+# Dependencies & build output
+node_modules
+dist
+.vite
+
+# OS / logs
+.DS_Store
+*.log
+
+# Working source files (crafted in Illustrator — exported assets live in project-assets/)
+Badge Tracing.ai
+*.ai
+skill.zip
+
+# Generated QA renders (regenerate with `npm run shapes:gen` / `shapes:render`).
+# Note: test-renders/human built/ is kept — those are hand-authored shape sources.
+test-renders/svg/
+test-renders/svg-opt/
+test-renders/png/

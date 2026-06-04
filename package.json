@@ -1,0 +1,62 @@
+{
+  "name": "badge-forge",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Badge Forge — a browser-based shape generator for designers. Build heraldic shields, plates, roundels and ornate frames with true parallel inner borders, then export clean SVG/PNG.",
+  "author": "Zenobios Castillo",
+  "license": "MIT",
+  "homepage": "https://github.com/zenobioscastillo1-source/badge-forge#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zenobioscastillo1-source/badge-forge.git"
+  },
+  "keywords": [
+    "badge",
+    "svg",
+    "shield",
+    "crest",
+    "generator",
+    "vector",
+    "design-tool",
+    "react"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**/*.{js,jsx,css}\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,css}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "shapes:gen": "node scripts/generate-svgs.js",
+    "shapes:opt": "svgo -f test-renders/svg -o test-renders/svg-opt --multipass --pretty -p 2",
+    "shapes:render": "node scripts/render-pngs.js",
+    "shapes:offsets": "python scripts/precompute-offsets.py",
+    "shapes:all": "npm run shapes:gen && npm run shapes:opt && npm run shapes:render",
+    "shapes:rebuild": "npm run shapes:gen && npm run shapes:offsets && npm run shapes:opt && npm run shapes:render"
+  },
+  "dependencies": {
+    "imagetracerjs": "^1.2.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "svg-path-bbox": "^2.1.0",
+    "svgpath": "^2.6.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.13.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.14",
+    "globals": "^15.11.0",
+    "jimp": "^1.6.1",
+    "potrace": "^2.1.8",
+    "prettier": "^3.3.3",
+    "puppeteer-core": "^25.0.2",
+    "svgo": "^4.0.1",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.4"
+  }
+}
