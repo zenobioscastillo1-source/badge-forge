@@ -70,7 +70,7 @@ export const polygonal = [
     generate: hexagon,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 8, padding: 22 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
   },
   {
     id: "diamond",
@@ -80,7 +80,7 @@ export const polygonal = [
     generate: diamond,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 12, padding: 22 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
   },
   {
     id: "highway-shield",
@@ -90,6 +90,6 @@ export const polygonal = [
     generate: highwayShield,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 14, padding: 22 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
   },
 ];

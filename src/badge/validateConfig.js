@@ -21,7 +21,6 @@ export class ValidationError extends Error {
 // config out of validator range. Keep these two in sync if you change either.
 const NUMERIC_BOUNDS = {
   cornerRadius: [0, 50],
-  padding: [5, 60],
   scallops: [5, 24],
   starPoints: [3, 12],
   strokeWidth: [0, 8],

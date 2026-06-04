@@ -12,10 +12,16 @@
 
 - **30+ silhouettes** across Classic & Modern Shields, Plates, Circular, Polygonal, Specialty and hand-traced Originals.
 - **Configurable shield** — mix 7 top edges × 3 side profiles × 5 bottom tips for 100+ shield variations from one control set.
-- **True parallel inner borders** — concentric borders are real geometric offsets that stay uniform and parallel to the edge at *any* padding (not bbox scaling).
+- **True parallel inner borders** — concentric borders are real geometric offsets that stay uniform and parallel to the edge (not bbox scaling).
 - **Import your own** — trace a raster image (potrace) or drop in an SVG to use as a shape, in-session.
 - **Live design tokens** — cohesive palette, light/dark theme, accessible controls.
 - **Clean export** — the live preview and the export are the *same* SVG string, so what you see is exactly what you ship. No DOM scrubbing.
+
+## The editor
+
+<p align="center">
+  <img src="project-assets/screenshot-app.png" alt="The Badge Forge editor: shape picker, live preview, and SVG/PNG export" width="100%" />
+</p>
 
 ## Getting started
 

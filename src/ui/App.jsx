@@ -18,7 +18,6 @@ function readInitialTheme() {
 const INITIAL_CONFIG = {
   shape: "configurable-shield",
   cornerRadius: 10,
-  padding: 22,
   scallops: 12,
   starPoints: 5,
   shieldTop: "flat",

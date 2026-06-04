@@ -6,6 +6,7 @@ import {
   BOTTOM_OPTIONS,
 } from "../shapes/configurable-shield.js";
 import { formatPath } from "../badge/formatPath.js";
+import { FIXED_PADDING } from "../badge/renderBadgeSvg.js";
 
 const PREVIEW_SIZE = 300;
 
@@ -19,7 +20,7 @@ export default function ContactSheet({ config, setConfig, onPick }) {
         for (const bottom of BOTTOM_OPTIONS) {
           const opts = {
             cornerRadius: config.cornerRadius,
-            padding: config.padding,
+            padding: FIXED_PADDING,
             shieldTop: top.value,
             shieldSide: side.value,
             shieldBottom: bottom.value,
@@ -32,7 +33,7 @@ export default function ContactSheet({ config, setConfig, onPick }) {
       }
     }
     return list;
-  }, [def, config.cornerRadius, config.padding]);
+  }, [def, config.cornerRadius]);
 
   const pick = (top, side, bottom) => {
     setConfig((c) => ({

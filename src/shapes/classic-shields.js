@@ -69,7 +69,7 @@ export const classicShields = [
     generate: heater,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 8, padding: 20 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
   },
   {
     id: "french",
@@ -79,7 +79,7 @@ export const classicShields = [
     generate: french,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 12, padding: 22 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
   },
   {
     id: "pointed-tip",
@@ -89,6 +89,6 @@ export const classicShields = [
     generate: pointedTip,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 6, padding: 20 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
   },
 ];

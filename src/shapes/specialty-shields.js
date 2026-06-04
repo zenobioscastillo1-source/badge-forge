@@ -75,7 +75,7 @@ export const specialtyShields = [
     generate: horned,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 6, padding: 28 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "eared-badge",
@@ -85,6 +85,6 @@ export const specialtyShields = [
     generate: earedBadge,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 10, padding: 28 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
   },
 ];

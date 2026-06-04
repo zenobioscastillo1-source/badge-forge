@@ -47,7 +47,7 @@ export const circular = [
     generate: circle,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 20 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "scalloped",
@@ -57,7 +57,7 @@ export const circular = [
     generate: scalloped,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 12, padding: 24, scallops: 12 },
-    params: ["cornerRadius", "padding", "scallops"],
+    params: ["cornerRadius", "scallops"],
   },
   {
     id: "oval",
@@ -67,6 +67,6 @@ export const circular = [
     generate: oval,
     bbox: ovalBbox,
     defaultOpts: { cornerRadius: 0, padding: 24 },
-    params: ["padding"],
+    params: [],
   },
 ];

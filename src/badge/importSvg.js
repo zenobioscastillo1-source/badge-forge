@@ -111,6 +111,6 @@ export async function importSvgToShape(input, { label } = {}) {
     generate: makeNormalizedShape(rawD),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   };
 }

@@ -70,7 +70,7 @@ export const plates = [
     generate: rallyPlate,
     bbox: rallyBbox,
     defaultOpts: { cornerRadius: 8, padding: 24 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
   },
   {
     id: "industrial-patch",
@@ -80,7 +80,7 @@ export const plates = [
     generate: industrialPatch,
     bbox: industrialBbox,
     defaultOpts: { cornerRadius: 6, padding: 24 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
     renderHint: "crispEdges",
   },
 ];

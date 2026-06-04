@@ -213,15 +213,6 @@ export default function ControlsPanel({ config, setConfig }) {
             onChange={(v) => update({ cornerRadius: v })}
           />
         )}
-        {has("padding") && (
-          <Slider
-            label="Padding"
-            value={config.padding}
-            min={5}
-            max={60}
-            onChange={(v) => update({ padding: v })}
-          />
-        )}
         {has("scallops") && (
           <Slider
             label="Scallop Count"
@@ -277,41 +268,43 @@ export default function ControlsPanel({ config, setConfig }) {
         />
       </Section>
 
-      <Section id="sec-borders" title="Inner Borders">
-        <Slider
-          label="Count"
-          value={config.borderCount}
-          min={0}
-          max={4}
-          onChange={(v) => update({ borderCount: v })}
-        />
-        {config.borderCount > 0 && (
-          <>
-            <Slider
-              label="First Offset"
-              value={config.borderOffset}
-              min={4}
-              max={30}
-              onChange={(v) => update({ borderOffset: v })}
-            />
-            <Slider
-              label="Gap"
-              value={config.borderStep}
-              min={3}
-              max={20}
-              onChange={(v) => update({ borderStep: v })}
-            />
-            <Slider
-              label="Line Weight"
-              value={config.borderWidth}
-              min={0.5}
-              max={4}
-              step={0.5}
-              onChange={(v) => update({ borderWidth: v })}
-            />
-          </>
-        )}
-      </Section>
+      {!def.noBorders && (
+        <Section id="sec-borders" title="Inner Borders">
+          <Slider
+            label="Count"
+            value={config.borderCount}
+            min={0}
+            max={4}
+            onChange={(v) => update({ borderCount: v })}
+          />
+          {config.borderCount > 0 && (
+            <>
+              <Slider
+                label="First Offset"
+                value={config.borderOffset}
+                min={4}
+                max={30}
+                onChange={(v) => update({ borderOffset: v })}
+              />
+              <Slider
+                label="Gap"
+                value={config.borderStep}
+                min={3}
+                max={20}
+                onChange={(v) => update({ borderStep: v })}
+              />
+              <Slider
+                label="Line Weight"
+                value={config.borderWidth}
+                min={0.5}
+                max={4}
+                step={0.5}
+                onChange={(v) => update({ borderWidth: v })}
+              />
+            </>
+          )}
+        </Section>
+      )}
 
       <Section id="sec-colors" title="Colors">
         <div className="color-row">

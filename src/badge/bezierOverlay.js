@@ -1,60 +1,48 @@
+import svgpath from "svgpath";
+
 /**
- * Parses an SVG path "d" string into anchor points (start/end of each segment)
- * and control points (Q/C handles), plus the lines connecting them.
- * Supports the commands actually used by our shape generators: M, L, Q, C, Z.
- * Absolute commands only — none of our generators emit relative variants.
+ * Parse an SVG path "d" string into anchor points (segment endpoints), control
+ * points (Q/C handles), and the handle lines connecting anchors to controls.
+ *
+ * The path is first normalized with svgpath — `.abs()` (absolute coords),
+ * `.unarc()` (arcs → cubics), `.unshort()` (S/T → C/Q) — so we only have to
+ * handle M, L, H, V, C, Q, Z. This is what makes the overlay work for the traced
+ * shapes too: their baked paths use relative commands, arcs, and H/V, which the
+ * old uppercase-only parser silently dropped (leaving the overlay nearly empty).
  */
 export function extractBezierPoints(pathData) {
-  if (!pathData) return { anchors: [], controls: [], handles: [] };
-
   const anchors = [];
   const controls = [];
   const handles = [];
+  if (!pathData) return { anchors, controls, handles };
 
-  const tokens = pathData.match(/[A-Za-z][^A-Za-z]*/g) || [];
-
-  let curX = 0, curY = 0;
-  let startX = 0, startY = 0;
-
-  for (const token of tokens) {
-    const cmd = token[0];
-    const nums = token
-      .slice(1)
-      .trim()
-      .split(/[\s,]+/)
-      .filter(Boolean)
-      .map(Number);
-
-    if (cmd === "M") {
-      [curX, curY] = nums;
-      startX = curX;
-      startY = curY;
-      anchors.push([curX, curY]);
-    } else if (cmd === "L") {
-      [curX, curY] = nums;
-      anchors.push([curX, curY]);
-    } else if (cmd === "Q") {
-      const [cx, cy, x, y] = nums;
-      controls.push([cx, cy]);
-      anchors.push([x, y]);
-      handles.push([[curX, curY], [cx, cy]]);
-      handles.push([[x, y], [cx, cy]]);
-      curX = x;
-      curY = y;
-    } else if (cmd === "C") {
-      const [cx1, cy1, cx2, cy2, x, y] = nums;
-      controls.push([cx1, cy1]);
-      controls.push([cx2, cy2]);
-      anchors.push([x, y]);
-      handles.push([[curX, curY], [cx1, cy1]]);
-      handles.push([[x, y], [cx2, cy2]]);
-      curX = x;
-      curY = y;
-    } else if (cmd === "Z" || cmd === "z") {
-      curX = startX;
-      curY = startY;
-    }
-  }
+  svgpath(pathData)
+    .abs()
+    .unarc()
+    .unshort()
+    .iterate((seg, _i, x, y) => {
+      const cmd = seg[0];
+      if (cmd === "M" || cmd === "L") {
+        anchors.push([seg[1], seg[2]]);
+      } else if (cmd === "H") {
+        anchors.push([seg[1], y]);
+      } else if (cmd === "V") {
+        anchors.push([x, seg[1]]);
+      } else if (cmd === "Q") {
+        const [, cx, cy, ex, ey] = seg;
+        controls.push([cx, cy]);
+        anchors.push([ex, ey]);
+        handles.push([[x, y], [cx, cy]]);
+        handles.push([[ex, ey], [cx, cy]]);
+      } else if (cmd === "C") {
+        const [, c1x, c1y, c2x, c2y, ex, ey] = seg;
+        controls.push([c1x, c1y], [c2x, c2y]);
+        anchors.push([ex, ey]);
+        handles.push([[x, y], [c1x, c1y]]);
+        handles.push([[ex, ey], [c2x, c2y]]);
+      }
+      // Z / z: closes the subpath, no new points to draw.
+    });
 
   return { anchors, controls, handles };
 }

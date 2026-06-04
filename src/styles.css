@@ -613,6 +613,17 @@ input[type="color"]::-webkit-color-swatch {
   margin: 0;
 }
 
+/* Grid + Bezier overlay toggles — grouped in a rounded-rectangle, sized up 50%
+   from the base toggle so they read as a primary canvas control. */
+.overlay-toggles {
+  display: inline-flex;
+  gap: var(--s-1);
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: transparent;
+}
+
 .toggle-btn {
   background: transparent;
   border: 1px solid transparent;
@@ -623,6 +634,13 @@ input[type="color"]::-webkit-color-swatch {
   letter-spacing: 0.04em;
   color: var(--on-surface-soft);
   transition: background var(--d-fast) var(--easing), color var(--d-fast) var(--easing), border-color var(--d-fast) var(--easing);
+}
+
+/* +50% inside the group */
+.overlay-toggles .toggle-btn {
+  padding: 6px 15px;
+  font-size: 16px;
+  border-radius: var(--r-md);
 }
 
 .toggle-btn:hover { background: var(--ink-overlay); }

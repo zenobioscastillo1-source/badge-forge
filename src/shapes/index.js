@@ -20,7 +20,8 @@ export { defaultBbox } from "./bbox.js";
  *   generate    (size, opts) => SVG path "d" string
  *   bbox        (size, opts) => { x, y, w, h }   — used for inner-border offsetting
  *   defaultOpts opts seed merged with the global controls
- *   params      array of param ids this shape responds to: "cornerRadius" | "padding" | "scallops" | "starPoints" | "curvature"
+ *   params      array of param ids this shape responds to: "cornerRadius" | "scallops" | "starPoints" | "curvature"
+ *   noBorders   (optional) true to opt the shape out of inner borders entirely
  *   renderHint  (optional) SVG `shape-rendering` value — set "crispEdges" for
  *               shapes that are purely axis-aligned (no curves), "geometricPrecision"
  *               for shapes that need sub-pixel curve accuracy. Default is browser auto.

@@ -33,6 +33,6 @@ export const specialty = [
     generate: ribbon,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 8, padding: 22 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
   },
 ];

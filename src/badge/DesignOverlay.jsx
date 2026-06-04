@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { getShape } from "../shapes/index.js";
 import { formatPath } from "./formatPath.js";
 import { extractBezierPoints } from "./bezierOverlay.js";
-import { DEFAULT_SIZE } from "./renderBadgeSvg.js";
+import { DEFAULT_SIZE, FIXED_PADDING } from "./renderBadgeSvg.js";
 
 /**
  * Design-time overlays — grid + Bezier handles. Absolutely positioned over the
@@ -23,7 +23,7 @@ export default function DesignOverlay({
     if (!def) return null;
     const opts = {
       cornerRadius: config.cornerRadius,
-      padding: config.padding,
+      padding: FIXED_PADDING,
       scallops: config.scallops,
       starPoints: config.starPoints,
       shieldTop: config.shieldTop,
@@ -32,7 +32,7 @@ export default function DesignOverlay({
     };
     return extractBezierPoints(formatPath(def.generate(size, opts)));
   }, [
-    showBezier, config.shape, config.cornerRadius, config.padding,
+    showBezier, config.shape, config.cornerRadius,
     config.scallops, config.starPoints,
     config.shieldTop, config.shieldSide, config.shieldBottom, size,
   ]);

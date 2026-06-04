@@ -258,7 +258,6 @@ export const configurableShields = [
     },
     params: [
       "cornerRadius",
-      "padding",
       { id: "shieldTop", label: "Top Edge", type: "select", options: TOP_OPTIONS },
       { id: "shieldSide", label: "Side Profile", type: "select", options: SIDE_OPTIONS },
       { id: "shieldBottom", label: "Bottom Tip", type: "select", options: BOTTOM_OPTIONS },

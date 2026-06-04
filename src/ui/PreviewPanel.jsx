@@ -49,7 +49,7 @@ export default function PreviewPanel({ config, setConfig }) {
     <section className="preview" aria-label="Badge preview">
       <header className="preview__header">
         <h2 className="preview__title">Preview</h2>
-        <div style={{ display: "flex", gap: "var(--s-1)" }}>
+        <div className="overlay-toggles">
           <button
             type="button"
             className="toggle-btn"

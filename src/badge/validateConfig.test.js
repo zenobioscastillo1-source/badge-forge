@@ -4,7 +4,6 @@ import { validateBadgeConfig, ValidationError } from "./validateConfig.js";
 const valid = {
   shape: "configurable-shield",
   cornerRadius: 10,
-  padding: 22,
   scallops: 12,
   starPoints: 5,
   shieldTop: "flat",
@@ -35,8 +34,8 @@ describe("validateBadgeConfig", () => {
   });
 
   it("rejects a numeric field out of range", () => {
-    expect(() => validateBadgeConfig({ ...valid, padding: 999 })).toThrow(
-      /padding/,
+    expect(() => validateBadgeConfig({ ...valid, cornerRadius: 999 })).toThrow(
+      /cornerRadius/,
     );
   });
 

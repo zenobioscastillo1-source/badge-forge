@@ -105,7 +105,7 @@ export const tracedShields = [
     generate: makeTracedShape(TRI_HORN_D),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 24 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "scrolled",
@@ -115,7 +115,7 @@ export const tracedShields = [
     generate: makeTracedShape(SCROLLED_D),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "cleric",
@@ -125,7 +125,7 @@ export const tracedShields = [
     generate: makeTracedShape(CLERIC_D),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "fleur",
@@ -135,7 +135,7 @@ export const tracedShields = [
     generate: makeTracedShape(FLEUR_D),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "cartouche",
@@ -145,7 +145,7 @@ export const tracedShields = [
     generate: makeTracedShape(CARTOUCHE_D),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "twin-spire",
@@ -155,7 +155,7 @@ export const tracedShields = [
     generate: makeTracedShape(TWIN_SPIRE_D),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "crested",
@@ -165,7 +165,7 @@ export const tracedShields = [
     generate: makeTracedShape(CRESTED_D),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "bracketed",
@@ -175,7 +175,7 @@ export const tracedShields = [
     generate: makeTracedShape(BRACKETED_D),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "devil-eared",
@@ -185,7 +185,7 @@ export const tracedShields = [
     generate: makeTracedShape(DEVIL_EARED_D),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 24 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "heraldic-spire",
@@ -195,7 +195,7 @@ export const tracedShields = [
     generate: makeTracedShape(HERALDIC_SPIRE_D),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "pointed-crest",
@@ -203,9 +203,10 @@ export const tracedShields = [
     category: "traced",
     icon: "✦",
     generate: makeTracedShape(POINTED_CREST_D),
+    noBorders: true,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "bell-crest",
@@ -213,9 +214,10 @@ export const tracedShields = [
     category: "traced",
     icon: "❂",
     generate: makeTracedShape(BELL_CREST_D),
+    noBorders: true,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "roundel-plate",
@@ -225,7 +227,7 @@ export const tracedShields = [
     generate: makeTracedShape(ROUNDEL_PLATE_D),
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "marquee",
@@ -233,9 +235,10 @@ export const tracedShields = [
     category: "traced",
     icon: "⬡",
     generate: makeTracedShape(MARQUEE_D),
+    noBorders: true,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
   {
     id: "wave-frame",
@@ -243,8 +246,9 @@ export const tracedShields = [
     category: "traced",
     icon: "❉",
     generate: makeTracedShape(WAVE_FRAME_D),
+    noBorders: true,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 0, padding: 22 },
-    params: ["padding"],
+    params: [],
   },
 ];

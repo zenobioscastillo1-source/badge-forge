@@ -18,6 +18,10 @@ import { XmlElement } from "./svg-builder.js";
 import { validateBadgeConfig } from "./validateConfig.js";
 
 export const DEFAULT_SIZE = 300;
+// Padding is no longer a user control — every silhouette is inset by this fixed
+// amount inside the viewBox. Shape generators still read opts.padding, so it's
+// supplied here as a constant.
+export const FIXED_PADDING = 22;
 const OFFSET_SNAP_TOLERANCE = 2;
 
 // Precomputed Shapely insets are a progressive enhancement — they give pixel-
@@ -58,7 +62,7 @@ export function buildBadgeNodes(config, { size = DEFAULT_SIZE } = {}) {
   validateBadgeConfig(config);
   const {
     shape,
-    cornerRadius, padding, scallops, starPoints,
+    cornerRadius, scallops, starPoints,
     shieldTop, shieldSide, shieldBottom,
     fillColor, strokeColor, strokeWidth,
     borderCount, borderOffset, borderStep, borderWidth,
@@ -68,11 +72,15 @@ export function buildBadgeNodes(config, { size = DEFAULT_SIZE } = {}) {
   if (!def) throw new Error(`Unknown shape: '${shape}'`);
 
   const opts = {
-    cornerRadius, padding, scallops, starPoints,
+    cornerRadius, padding: FIXED_PADDING, scallops, starPoints,
     shieldTop, shieldSide, shieldBottom,
   };
   const pathData = formatPath(def.generate(size, opts));
   const bb = def.bbox(size, opts);
+
+  // Some shapes opt out of inner borders (def.noBorders) — their silhouettes
+  // read poorly with a concentric line.
+  const layerCount = def.noBorders ? 0 : borderCount;
 
   // Inner border layers. Each is a true parallel inset of the silhouette so the
   // gap to the edge stays uniform at any padding:
@@ -80,7 +88,7 @@ export function buildBadgeNodes(config, { size = DEFAULT_SIZE } = {}) {
   //   2. runtime true offset otherwise (insetPathData);
   //   3. bbox-scaling only if the offset collapses the shape (last resort).
   const layers = [];
-  for (let i = 0; i < borderCount; i++) {
+  for (let i = 0; i < layerCount; i++) {
     const requestedOffset = borderOffset + borderStep * i;
     let d = lookupOffsetPath(pathData, requestedOffset) || insetPathData(pathData, requestedOffset);
     let transform;

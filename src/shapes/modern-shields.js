@@ -58,7 +58,7 @@ export const modernShields = [
     generate: coatOfArms,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 10, padding: 22 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
   },
   {
     id: "crest",
@@ -68,6 +68,6 @@ export const modernShields = [
     generate: crest,
     bbox: defaultBbox,
     defaultOpts: { cornerRadius: 10, padding: 22 },
-    params: ["cornerRadius", "padding"],
+    params: ["cornerRadius"],
   },
 ];
