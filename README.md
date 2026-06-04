@@ -1,5 +1,8 @@
 <div align="center">
-  <img src="project-assets/Logo_with_Wordmark.svg" alt="Badge Forge" width="360" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="project-assets/Logo_with_Wordmark_dark.svg" />
+    <img src="project-assets/Logo_with_Wordmark.svg" alt="Badge Forge" width="360" />
+  </picture>
   <p><strong>A browser-based shape generator for designers.</strong><br/>
   Build heraldic shields, plates, roundels and ornate frames with true parallel inner borders — then export clean SVG or PNG.</p>
 </div>
